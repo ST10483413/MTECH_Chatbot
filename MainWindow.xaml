@@ -5,8 +5,161 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:mtech_Chatbot"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title =" M-TECH AI CYBERBOT " Height="450" Width="800"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Window.Resources>
+        <!-- Dark Blue Colour Palette -->
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#FF0D1117"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FF161B22"/>
+        <SolidColorBrush x:Key="ForegroundBrush" Color="#FFC9D1D9"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#FF58A6FF"/>
+        <SolidColorBrush x:Key="ErrorBrush" Color="#FFF85149"/>
+        <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#FF0D1117"/>
+
+        <!-- Default control styles (to automatically apply theme colours) -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#FF30363D"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+        </Style>
+        <Style TargetType="ListView">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+        </Style>
+    </Window.Resources>
+
     <Grid>
-        
+        <!-- HOME GRID -->
+        <Grid x:Name="home_grid" Visibility="Visible">
+            <Image Source="/logo.png" Height="200" Width="300" Margin="0,0,0,200"/>
+            <TextBlock Text="Welcome to M-TECH AI CYBERBOT, click continue button"
+                       Height="20" TextAlignment="Center" Margin="100,50,100,0"
+                       FontFamily="Arial Rounded MT Bold"
+                       Foreground="{DynamicResource ForegroundBrush}"/>
+            <Button Height="40" Width="300" Margin="0,200,0,0" Content="Proceed"
+                    Background="{DynamicResource AccentBrush}" Foreground="White"
+                    Click="proceed"/>
+        </Grid>
+
+        <!-- USERNAME GRID -->
+        <Grid x:Name="username_grid" Visibility="Hidden">
+            <Image Source="/logo.png" Height="200" Width="300" Margin="0,0,0,200"/>
+            <TextBlock Text="Enter username" Height="20" Width="270"
+                       TextAlignment="Justify" Margin="0,30,0,0"
+                       FontFamily="Arial Rounded MT Bold"
+                       Foreground="{DynamicResource ForegroundBrush}"/>
+            <TextBox Height="40" Width="270" TextAlignment="Center"
+                     Margin="0,100,0,0" FontFamily="Arial Rounded MT Bold"
+                     x:Name="usernames_input"/>
+            <TextBlock Text="please enter username to continue..."
+                       Height="20" Width="270" TextAlignment="Justify"
+                       Margin="0,180,0,0"
+                       Foreground="{DynamicResource ErrorBrush}"
+                       FontFamily="Arial Rounded MT Bold"/>
+            <Button Height="40" Width="270" Margin="0,250,0,0"
+                    Content="submit username" Click="submit_name"
+                    Background="{DynamicResource AccentBrush}" Foreground="White"/>
+        </Grid>
+
+        <!-- MAIN PAGE -->
+        <Grid Height="450" Width="800" x:Name="MainPage" Visibility="Hidden">
+            <!-- Right-side vertical menu bar -->
+            <Grid Margin="595,0,0,0" Background="{DynamicResource MenuBackgroundBrush}" Width="215">
+                <StackPanel Background="{DynamicResource MenuBackgroundBrush}"
+                            Width="170" Margin="0,0,13,0">
+                    <TextBlock Text="Menu" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"
+                               Foreground="{DynamicResource ForegroundBrush}"/>
+                    <Button Content="Chats" Margin="0,5" Height="40" Click="chatting"/>
+                    <Button Content="Tasks Reminders" Margin="0,5" Height="40" Click="reminders"/>
+                    <Button Content="Activity Log" Margin="0,5" Height="40" Click="activity"/>
+                    <Button Content="Game" Margin="0,20,0,0" Height="40" Click="game"/>
+                    <Button Content="Exit" Margin="0,20,0,0" Height="40" Click="exit"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Chat page -->
+            <Grid Margin="0,0,205,0" x:Name="chat_page" Visibility="Visible">
+                <ListView Margin="20,10,27,101" x:Name="chats"/>
+                <TextBox Margin="20,356,158,44" x:Name="question" Height="50"/>
+                <Button Content="SEND Reply" Click="send" Height="50"
+                        Margin="442,357,27,43"
+                        Background="{DynamicResource AccentBrush}" Foreground="White"/>
+            </Grid>
+
+            <!-- Reminders page -->
+            <Grid Margin="0,0,205,0" x:Name="reminderPage" Visibility="Hidden">
+                <ListView Margin="20,10,27,87"
+                          MouseDoubleClick="remind_append_MouseDoubleClick"
+                          x:Name="view_tasks"/>
+                <TextBlock Text="All the task will be listed above with their status of done or due, if not then double click to mark done and double click to delete or remove once done."
+                           TextAlignment="Center" Margin="20,368,14,36"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource ErrorBrush}"/>
+            </Grid>
+
+            <!-- History page -->
+            <Grid Margin="0,0,205,0" x:Name="HistoryPage" Visibility="Hidden">
+                <ListView Margin="20,10,27,87"
+                          MouseDoubleClick="remind_append_MouseDoubleClick"
+                          x:Name="history_append"/>
+                <TextBlock Text="If no history listed then try to add some from the chats , by saying 'im interest then mention your interest there, thank you.'"
+                           TextAlignment="Center" Margin="20,368,14,36"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource ErrorBrush}"/>
+            </Grid>
+
+            <!-- Activity log page -->
+            <Grid Margin="0,0,205,0" x:Name="LogPage" Visibility="Hidden">
+                <ListView Margin="20,10,27,87"
+                          MouseDoubleClick="remind_append_MouseDoubleClick"
+                          x:Name="log_append"/>
+                <TextBlock Text="All the activities that happens here on the app will be showed here based on what you do or doing."
+                           TextAlignment="Center" Margin="20,368,14,36"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource ErrorBrush}"/>
+            </Grid>
+
+            <!-- Game page -->
+            <Grid Margin="0,0,205,0" x:Name="gamePage" Visibility="Hidden">
+                <Grid Height="390px" x:Name="quizGame_page" Visibility="Visible" Margin="10,30,10,30">
+                    <TextBlock Height="50px" Width="300px" Text="Question"
+                               Foreground="{DynamicResource AccentBrush}" TextAlignment="Center"
+                               FontSize="20px" x:Name="question_asked" Margin="0,0,0,210"/>
+                    <Button Height="40px" Width="300px"
+                            Content="" Foreground="{DynamicResource ForegroundBrush}"
+                            FontSize="10px" Margin="0,0,330,120"
+                            x:Name="optionButtonOne" Click="optionSelected"/>
+                    <Button Height="40px" Width="300px"
+                            Content="" Foreground="{DynamicResource ForegroundBrush}"
+                            FontSize="10px" Margin="330,0,0,120"
+                            x:Name="optionButtonTwo" Click="optionSelected"/>
+                    <Button Height="40px" Width="300px"
+                            Content="" Foreground="{DynamicResource ForegroundBrush}"
+                            FontSize="10px" Margin="0,0,330,0"
+                            x:Name="optionButtonThree" Click="optionSelected"/>
+                    <Button Height="40px" Width="300px"
+                            Content="" Foreground="{DynamicResource ForegroundBrush}"
+                            FontSize="10px" Margin="330,0,0,0"
+                            x:Name="optionButtonFour" Click="optionSelected"/>
+                    <Button Height="40px" Width="100px"
+                            Content="Answer" Foreground="White"
+                            HorizontalContentAlignment="Center" Margin="0,140,0,0"
+                            Click="answerButton"
+                            Background="{DynamicResource AccentBrush}"/>
+                    <TextBlock Height="60px" Width="100px" Text="Score"
+                               Foreground="{DynamicResource ForegroundBrush}" TextAlignment="Center"
+                               FontSize="20px" Margin="-2,6,477,324" x:Name="score_count"/>
+                </Grid>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>
